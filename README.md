@@ -1,6 +1,6 @@
 # PULSE · PPO-Guided Winograd CNN Accelerator
 
-**경희 야호** · 경북대학교 IDEC 2026 창의 회로설계 챌린지 · 디지털 시스템 설계
+**경희 야호** · 경북대학교 IDEC 2026 창의 회로설계 챌린지 · 디지털 시스템 설계 · 동상 (경북대학교 IDEC 센터장상) 수상
 
 PULSE는 28×28 MNIST CNN의 Conv1·Conv2·FC를 **하나의 49-lane 시프트·덧셈 엔진**으로 실행합니다. 대회 제공 Reference 대비 **표준셀 면적 59.36% 절감**, **이미지당 496사이클 단축**, **제공 1,000장 정확도 97.00% → 99.00%**를 달성했습니다. 이 구조를 DASH 영상 패치의 4등급 화질 분류로 확장했습니다.
 
@@ -72,6 +72,4 @@ python -m unittest -v test_application
 
 | 1쪽 · 아키텍처와 고정소수점 설계 | 2쪽 · PPO와 실험 결과 |
 | --- | --- |
-| [![최종 발표 포스터 1쪽](docs/assets/poster-1.jpg)](docs/assets/poster-1.jpg) | [![최종 발표 포스터 2쪽](docs/assets/poster-2.jpg)](docs/assets/poster-2.jpg) |
-
-포스터의 MNIST Reference 전력은 750 ps setup 제약을 위반한 상태의 합성 추정치입니다. [발표·검증 자료 안내](docs/)
+| [![최종 발표 포스터 1쪽](docs/assets/poster-1.jpg)](docs/assets/poster-1.jpg) | [![최종 발표 포스터 2쪽](docs/assets/poster-2.jpg)](docs/assets/poster-2.jpg) | [발표·검증 자료 안내](docs/)
