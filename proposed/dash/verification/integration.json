@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SYNTHETIC_PRIVATE_INTEGRATION_NOT_REAL_DASH_RESULTS",
+  "tasks": 9,
+  "unique_candidates": 17,
+  "actual_RTL_implementations": 6,
+  "source_group_folds_disjoint": true,
+  "freeze_before_test": true,
+  "application_prediction_exact": true,
+  "completed_task_hash_reuse": true,
+  "review_archive_created": true,
+  "plots": 3,
+  "real_DASH_training_executed": false
+}

@@ -1,0 +1,3 @@
+variant,tool_version,flow_commit,pvt,stage,period_unit,target_period,wns,tns,cell_area_um2,total_power_mw,activity_method,cycles_per_patch,energy_nj_per_patch,accuracy,macro_f1,notes
+baseline_W888_A11_11,,,,,,,,,,,,,,,,NOT_MEASURED
+future_V25H_candidate,,,,,,,,,,,,,,,,NOT_IMPLEMENTED_OR_MEASURED

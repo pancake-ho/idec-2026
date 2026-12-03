@@ -1,0 +1,85 @@
+{
+  "version": "v28a_dash_drl_application_v1",
+  "threads": 2,
+  "batch_size": 64,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "calibration_samples": 1024,
+  "calibration_seed": 2026,
+  "split_seed": 3026,
+  "fixed_v28a": {
+    "weight_bits": [
+      4,
+      7,
+      7
+    ],
+    "prune": [
+      32,
+      0,
+      0
+    ]
+  },
+  "search_space": {
+    "bits": [
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "prune": [
+      [
+        0,
+        16,
+        32
+      ],
+      [
+        0,
+        8,
+        16
+      ],
+      [
+        0,
+        8,
+        16
+      ]
+    ]
+  },
+  "reward": {
+    "complexity_weight": 0.03,
+    "poor_as_excellent_weight": 0.1,
+    "complexity": "normalized generated lane product-register payload bits; proxy, NOT PPA"
+  },
+  "ppo": {
+    "seed": 2026,
+    "episodes": 96,
+    "episodes_per_update": 16,
+    "epochs": 4,
+    "lr": 0.0003,
+    "clip": 0.2,
+    "entropy": 0.02,
+    "value_weight": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "random_seed": 4026,
+  "random_proposals": 96,
+  "qat_steps": 3000,
+  "qat_eval_every": 250,
+  "qat_lr": 0.0002,
+  "weight_rounding": "floor",
+  "activation_rounding": "nearest_even_saturate_u8",
+  "selection": "PPO best observed search reward; fixed V28A and equal-proposal random controls; QAT checkpoint on validation_selection",
+  "test_previously_seen": true,
+  "ppa_status": "NOT_MEASURED",
+  "v28a_drl_policy_reproduced": false
+}

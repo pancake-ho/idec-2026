@@ -1,0 +1,10 @@
+{
+  "engine": "PASS baseline engine: 256 conv/FC cases, II1, edge offset6, bubbles\n",
+  "top": "PASS baseline top model=0 image=0 class=0 cycles_including_stalls_hold=9587\nPASS baseline top model=0 image=1 class=2 cycles_including_stalls_hold=9587\nPASS baseline top model=0 image=2 class=1 cycles_including_stalls_hold=9587\nPASS baseline top model=0 image=3 class=2 cycles_including_stalls_hold=9587\nPASS baseline top model=1 image=0 class=0 cycles_including_stalls_hold=9587\nPASS baseline top model=1 image=1 class=0 cycles_including_stalls_hold=9587\nPASS baseline top model=1 image=2 class=0 cycles_including_stalls_hold=9587\nPASS baseline top model=1 image=3 class=0 cycles_including_stalls_hold=9587\nPASS eight frames, runtime weight replacement, exact integer scores\n",
+  "status": "PASS",
+  "engine_cases": 256,
+  "full_top_frames": 8,
+  "runtime_weight_liveness": true,
+  "real_video_accuracy": "NOT_MEASURED",
+  "ppa": "NOT_MEASURED"
+}

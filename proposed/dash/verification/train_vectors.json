@@ -1,0 +1,27 @@
+{
+  "kind": "Functional vectors selected for output-class coverage, not a quality evaluation set",
+  "real_patch_count": 8,
+  "real_patch_source": "Selected from the 32 earlier train-only diagnostic patches; one per video and predicted class",
+  "synthetic_patterns": [
+    "zero",
+    "full255",
+    "checkerboard"
+  ],
+  "sample_ids": [
+    "bbb/219/10/10548/0",
+    "bbb/276/9/13260/1",
+    "bbb/123/8/5916/4",
+    "bbb/27/6/1308/3",
+    "ed/9/16/468/1",
+    "ed/231/18/11124/0",
+    "ed/219/1/10524/1",
+    "ed/54/10/2604/1",
+    "synthetic/zero",
+    "synthetic/full255",
+    "synthetic/checkerboard"
+  ],
+  "top_cases": 11,
+  "engine_requests": 192,
+  "historical_test_representatives_are_different": true,
+  "note": "Original input bytes only. Previous V25 decisions are not V28 expected decisions. All V28 golden maps/scores are recomputed."
+}

@@ -1,0 +1,1 @@
+SYNTHETIC PLUMBING CHECKPOINT ONLY. Not trained on real video. Not competition accuracy.

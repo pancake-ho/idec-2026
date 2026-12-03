@@ -1,4 +1,13 @@
-# Vivado generated directories
+# Simulations and training outputs
+build/
+runs/
+__pycache__/
+*.py[cod]
+*.vvp
+*.vcd
+*.wdb
+
+# Vivado generated files
 .Xil/
 *.cache/
 *.hw/
@@ -6,19 +15,16 @@
 *.runs/
 *.sim/
 *.gen/
-
-# Vivado logs / journals
 *.jou
 *.log
 *.str
 *.pb
 
-# Temporary / backup
+# Local environment and editor files
+.venv/
 *.tmp
 *.bak
 *~
-
-# OS / editor
 .DS_Store
 Thumbs.db
 .vscode/

@@ -1,0 +1,14 @@
+{
+  "original_v28a_zip_sha256": "795242f51cd6b1dd0abcd870ed634cfef98592cd82f49ca448f8cb5036d09611",
+  "supplied_source_directory": "source_v28a",
+  "parent_checkpoints": "parents/manifest.json",
+  "previous_support_code": {
+    "repository": "pancake-ho/idec-2026",
+    "branch": "exp/dash-train",
+    "source_commit": "0d345f1bb658d5772868c7ef939ac592b7a2bb19",
+    "copied_transform_and_coding": "cnn/transforms.py, cnn/coding.py",
+    "adapted_task_contracts": "checks.py, contracts.py",
+    "adapted_integer_and_test_harness": "cnn/integer.py, cnn/verify.py"
+  },
+  "new_implementation": "DASH PPO design exploration, parameterized W477-family QAT, exact integer export, supplied V28A controller/engine specialization, freeze/evaluation/reporting"
+}

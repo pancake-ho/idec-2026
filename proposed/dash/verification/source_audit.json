@@ -1,0 +1,62 @@
+{
+  "source": "User-supplied final_v28a.zip",
+  "zip_sha256": "795242f51cd6b1dd0abcd870ed634cfef98592cd82f49ca448f8cb5036d09611",
+  "files_sha256": {
+    "chip_pfdw_fc_v28a.sv": "efba716bdea42e9a3781aa7b4d5920764b27a10b45fbb76ac0ed94b10cd8edc4",
+    "chip_v28a_top.v": "c9b2fa67bb0cb40271e4977929d12a09a206b557a36b658198367301199ed9f7",
+    "config.mk": "9f64356682349a3cf10c2703d2a9c074c5d48457ba50d1e83cf6e9deb76dce67",
+    "constraint.sdc": "8e0e64f74e5e876d4171ca73e8b4438d3ea379ae8391c545313cecfc0f19257d",
+    "pfdw_pipe49_shiftadd_engine_v28a.sv": "3b19b3974099b41bc877565427b284b1e2bbe395eb1af98c73af429734912458"
+  },
+  "selected_point": {
+    "weight_bits": [
+      4,
+      7,
+      7
+    ],
+    "activation_bits": [
+      8,
+      8
+    ],
+    "prune": [
+      32,
+      0,
+      0
+    ],
+    "channels": [
+      1,
+      2,
+      3
+    ]
+  },
+  "lanes": 49,
+  "actual_coefficient_rows": {
+    "conv1": {
+      "total_rows": 98,
+      "nonzero_first_term": 68,
+      "nonzero_second_term": 0
+    },
+    "conv2": {
+      "total_rows": 294,
+      "nonzero_first_term": 291,
+      "nonzero_second_term": 0
+    },
+    "fc": {
+      "total_rows": 480,
+      "nonzero_first_term": 459,
+      "nonzero_second_term": 341
+    }
+  },
+  "fc": "parallel two-term SP2, one request per class",
+  "original_classes": 10,
+  "drl_trainer_in_attachment": false,
+  "original_synthesis_equivalence_rerun": false,
+  "comments": "Some original comments still mention V6/V24/V25; implementation source is V28A",
+  "application_changes": [
+    "DASH-trained parameters",
+    "four classes",
+    "train-derived activation scale",
+    "signed32 bias/score with full U8 bounds",
+    "new offline PPO setting search; original DRL trainer absent"
+  ]
+}

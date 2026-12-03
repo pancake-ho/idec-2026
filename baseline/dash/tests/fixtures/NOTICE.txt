@@ -1,0 +1,1 @@
+Random synthetic weights for arithmetic/liveness checks only. Not trained video-quality models.

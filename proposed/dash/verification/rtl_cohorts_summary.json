@@ -1,0 +1,346 @@
+{
+  "status": "PASS_ACTUAL_RTL_FUNCTIONAL_COHORTS",
+  "cohorts": [
+    {
+      "seed": 2026,
+      "config": {
+        "weight_bits": [
+          4,
+          7,
+          7
+        ],
+        "prune": [
+          32,
+          0,
+          0
+        ]
+      },
+      "cohort": "fixed_v28a",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "57b0b9ecf937c63d49b39a3e8e1bd2c74a451b388571e70c39db6ff5c587ed20",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "f44465c24cf409dff7c85455da5a68b94dca2643deccb7fb19e97c2d25fafc02",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "b59b60f89f641f84266a648c8f71f72e35307ff2d245cecb56488c932abea5e5"
+        },
+        "shift": {
+          "v28_dash_core.sv": "f44465c24cf409dff7c85455da5a68b94dca2643deccb7fb19e97c2d25fafc02",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "b2abbb943defcaafdd539c98771459f9a4a6ba3218ded29e6ec24c1ac606cd4e"
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "config": {
+        "weight_bits": [
+          5,
+          7,
+          7
+        ],
+        "prune": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cohort": "wide_zero_prune",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "965acfe3b6d0e010403466bcf680208a1c8cbdc5a8aa90a97dc3368298c361f9",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "3e2b9e8d79b6b04c66c0ce53a50362a31f5c7023fa37c93a537d384e93f02ad2",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "998f6a8b04590e7d43158dfad12eda7fd8e1ffcb8b56db047d7c4a7c5fbf4c3f"
+        },
+        "shift": {
+          "v28_dash_core.sv": "3e2b9e8d79b6b04c66c0ce53a50362a31f5c7023fa37c93a537d384e93f02ad2",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "f5ab23b04c6a905a3f71611b7ec0d78f176e5e1b1dec16e276d60f304a250e7d"
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "config": {
+        "weight_bits": [
+          4,
+          6,
+          6
+        ],
+        "prune": [
+          32,
+          16,
+          16
+        ]
+      },
+      "cohort": "lower_heavy_prune",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "8798e152505f95c3491c1ecd7db62a62f8f9a4923d15982b923a87b3817a12cf",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "8033df10e0f94a894f32b05789f532d467f9a122f747519a1aa21c1dbcc2410e",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "15b301df0bb61f2b93bae199f2425d68ab66a7b6caf4871e97207c66d4c62667"
+        },
+        "shift": {
+          "v28_dash_core.sv": "8033df10e0f94a894f32b05789f532d467f9a122f747519a1aa21c1dbcc2410e",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "86b1e4299066a0175423cc948eea4d87797738bc75371177f966ac6d44babda6"
+        }
+      }
+    },
+    {
+      "seed": 2027,
+      "config": {
+        "weight_bits": [
+          4,
+          7,
+          7
+        ],
+        "prune": [
+          32,
+          0,
+          0
+        ]
+      },
+      "cohort": "fixed_v28a",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "07d6715966bda116bc529463d8b41b1042791c76a398560875807ec4e099f2d3",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "865ef75a15bde9c6475d7276ec18a0d5024e7a28f73ee53f3737e527aea1f208",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "ec571516593040e08a8ef9e5ae92d1aded718d19e45eaee90bacb8c26401fa0d"
+        },
+        "shift": {
+          "v28_dash_core.sv": "865ef75a15bde9c6475d7276ec18a0d5024e7a28f73ee53f3737e527aea1f208",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "0b4af8276c2cd865eae3a8dfbb4cf519d81cfe3ba42a17a6b68387b11f527b92"
+        }
+      }
+    },
+    {
+      "seed": 2027,
+      "config": {
+        "weight_bits": [
+          5,
+          7,
+          7
+        ],
+        "prune": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cohort": "wide_zero_prune",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "f4f9b538cd6c10edc8187b75298a722f9c3aeec151604d1f3f5b6f021d8ab938",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "42cfae0de28908f712a903e90f93829eb70bed78ea5313d2451f4a8587b57c04",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "5968d5aab25f3712314ebc79ea192afc24161b2da4883a918cdc5ada791052da"
+        },
+        "shift": {
+          "v28_dash_core.sv": "42cfae0de28908f712a903e90f93829eb70bed78ea5313d2451f4a8587b57c04",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "a91ab8f9705f97bed88424c160f3d2eb7853e9f5eca8ecd5e945478143da1654"
+        }
+      }
+    },
+    {
+      "seed": 2027,
+      "config": {
+        "weight_bits": [
+          4,
+          6,
+          6
+        ],
+        "prune": [
+          32,
+          16,
+          16
+        ]
+      },
+      "cohort": "lower_heavy_prune",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "9cc268baa2742737005e853544f4b0fcea76cba8f5529b659a3cd305fbb3c27c",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "f8bc8a7594c18dbe06c0b217dcbb712f730798daf3c3296d68f8cd1fd9335882",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "50145ad72689ab6e8c1f7371c4131427d0984fcf091e38204036d7154e11ca69"
+        },
+        "shift": {
+          "v28_dash_core.sv": "f8bc8a7594c18dbe06c0b217dcbb712f730798daf3c3296d68f8cd1fd9335882",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "c8f0944be68edcf070ede0e252377f7bb1886c5a5b51fc902f6f845ede6d7d35"
+        }
+      }
+    },
+    {
+      "seed": 2028,
+      "config": {
+        "weight_bits": [
+          4,
+          7,
+          7
+        ],
+        "prune": [
+          32,
+          0,
+          0
+        ]
+      },
+      "cohort": "fixed_v28a",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "fce265b2d4dee64829574ff7958df1a0764f1c79e58f07ba0467967cecb18425",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "06199daf084024e4c9911aa2aec64c9e610ac8b120c73721f762c7fa5b3c80a0",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "3131a93a5e3821ea1d5d581c39bdd9ee544aa456a3843bc6214de098addb9817"
+        },
+        "shift": {
+          "v28_dash_core.sv": "06199daf084024e4c9911aa2aec64c9e610ac8b120c73721f762c7fa5b3c80a0",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "4a161fc2f604b416f951647803628794e79c1e5369ded27f23e1e4324151b518"
+        }
+      }
+    },
+    {
+      "seed": 2028,
+      "config": {
+        "weight_bits": [
+          5,
+          7,
+          7
+        ],
+        "prune": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cohort": "wide_zero_prune",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "8680f2c28e6a7b06413f39544ce39ca45ab251023b0df972736fd63e4c8b5a5f",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "bd559da1520d99e16ef902a44f438991dea456ed97f10b1b61e3ac4f0b0cbd8b",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "8b00818bd1eb52b0116d4b21aa7c63ae2d763f0faa954b823a1915825a5a26e4"
+        },
+        "shift": {
+          "v28_dash_core.sv": "bd559da1520d99e16ef902a44f438991dea456ed97f10b1b61e3ac4f0b0cbd8b",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "4973efe76ebfba94f933b6aa182419ca6ec230735101523bf02bdf449607e3c5"
+        }
+      }
+    },
+    {
+      "seed": 2028,
+      "config": {
+        "weight_bits": [
+          4,
+          6,
+          6
+        ],
+        "prune": [
+          32,
+          16,
+          16
+        ]
+      },
+      "cohort": "lower_heavy_prune",
+      "numeric_parity": {
+        "status": "PASS_TORCH_INTEGER_MUL_PARALLEL_SHIFT",
+        "n": 8,
+        "full_U8_bounds": "PASS_FULL_U8_INTERVAL_BOUNDS"
+      },
+      "rtl_status": "PASS_EXPORTED_INTEGER_AND_ACTUAL_RTL",
+      "rtl_report_sha256": "2c05902fa4c0b1e45e02f56301faa33049a7386dd1a2ca2af65efa47a32ece20",
+      "all_four_logits_and_maps": true,
+      "fc_requests_per_patch": 4,
+      "backends": {
+        "mul": {
+          "v28_dash_core.sv": "ebbf9740698dccf2765a1aa3879585f50ec1a507e208eae16fedbc62f46c1f70",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "c7e20cb86e3cb3db49e6ee52e76470f5dce218c2c7db9dd07c2f808a3c985962"
+        },
+        "shift": {
+          "v28_dash_core.sv": "ebbf9740698dccf2765a1aa3879585f50ec1a507e208eae16fedbc62f46c1f70",
+          "v28_dash_top.sv": "fffaf1013dac1c3c3d1abdea97edf4faf29ad08eafb5611a38a3a82fc7ad370e",
+          "v28_dash_engine.sv": "1c10f46aa264ac4bc8c7725a7513b162631b2faa6e329d05fa1ce8b2e78b0e2f"
+        }
+      }
+    }
+  ],
+  "implemented_engines": 18,
+  "engine_requests": 3456,
+  "patch_cases_including_edges": 198,
+  "additional_midpatch_reset_runs": 18,
+  "scope": "8 saved TRAIN patches plus 3 U8 edges; calibration uses these TRAIN patches only",
+  "full_DASH_training_executed": false,
+  "DRL_search_on_real_dataset_executed": false,
+  "ppa": "NOT_MEASURED"
+}

@@ -1,0 +1,4 @@
+numpy>=1.26
+torch>=2.4
+matplotlib>=3.7
+# External tools: iverilog, vvp. Reuse the existing lab environment; no Docker/sudo.

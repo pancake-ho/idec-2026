@@ -1,0 +1,492 @@
+[
+  {
+    "lane": 0,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 1,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -768,
+    "coefficient_max": 762,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 2,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -766,
+    "coefficient_max": 764,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 3,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 4,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -768,
+    "coefficient_max": 762,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 5,
+    "activation_min": 0,
+    "activation_max": 8188,
+    "coefficient_min": -1152,
+    "coefficient_max": 1143,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 6,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -1149,
+    "coefficient_max": 1146,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 7,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -768,
+    "coefficient_max": 762,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 8,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -766,
+    "coefficient_max": 764,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 9,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -1149,
+    "coefficient_max": 1146,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 10,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -1148,
+    "coefficient_max": 1147,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 11,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -766,
+    "coefficient_max": 764,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 12,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 13,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -768,
+    "coefficient_max": 762,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 14,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -766,
+    "coefficient_max": 764,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 15,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 16,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 17,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 18,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 19,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -384,
+    "coefficient_max": 381,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 20,
+    "activation_min": 0,
+    "activation_max": 4094,
+    "coefficient_min": -768,
+    "coefficient_max": 762,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 21,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -384,
+    "coefficient_max": 381,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 22,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -383,
+    "coefficient_max": 382,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 23,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -766,
+    "coefficient_max": 764,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 24,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -383,
+    "coefficient_max": 382,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 25,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 26,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 27,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 28,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 29,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -384,
+    "coefficient_max": 381,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 30,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -383,
+    "coefficient_max": 382,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 31,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 32,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 33,
+    "activation_min": 0,
+    "activation_max": 4094,
+    "coefficient_min": -768,
+    "coefficient_max": 762,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 34,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -766,
+    "coefficient_max": 764,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 35,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 36,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 37,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -384,
+    "coefficient_max": 381,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 38,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -383,
+    "coefficient_max": 382,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 39,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 40,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -128,
+    "coefficient_max": 127,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 41,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 42,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -128,
+    "coefficient_max": 127,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 43,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 44,
+    "activation_min": 0,
+    "activation_max": 2047,
+    "coefficient_min": -512,
+    "coefficient_max": 508,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 45,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 46,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -128,
+    "coefficient_max": 127,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 47,
+    "activation_min": -2047,
+    "activation_max": 2047,
+    "coefficient_min": -256,
+    "coefficient_max": 254,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  },
+  {
+    "lane": 48,
+    "activation_min": -4094,
+    "activation_max": 4094,
+    "coefficient_min": -128,
+    "coefficient_max": 127,
+    "baseline_aw": 14,
+    "baseline_bw": 12,
+    "baseline_pw": 26
+  }
+]

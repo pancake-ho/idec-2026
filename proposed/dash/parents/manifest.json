@@ -1,0 +1,22 @@
+{
+  "source": "User-supplied relaunch_review.tar.gz; completed 51-task prior DASH run",
+  "models": {
+    "2026": {
+      "checkpoint_sha256": "2ba8567e94a641decc8b28973b44537b43107a13d942788de60376cfe2cdf502",
+      "integer_sha256": "7de65ce90854b72ab7a6ffb76c278381bd48e52537ad2a1e49411dea951134c3"
+    },
+    "2027": {
+      "checkpoint_sha256": "07e0aca02d786a2da1b682d3d6a4218b40faa52312dcb5ca981df969becfed4a",
+      "integer_sha256": "7a00c8abe44dd5c9c720d7ff6c016a0073fcba52823c53de8b683152fcdcecdb"
+    },
+    "2028": {
+      "checkpoint_sha256": "5aa5ca76365fcc71882a04533919e6bd8aaf1be9c7206af0ecf1f9a6efd345b5",
+      "integer_sha256": "4b0361fbc2da7a4ac71200048565bf05dec0d74f82c8e68e639786c1d1d3452e"
+    }
+  },
+  "data_sha256": {
+    "train": "3daeb4c255084a44e65cb90ff1c76d006c73d53a9178e1cb48002993f1911c04",
+    "validation": "e11135e51f2fcfa26ba7a88f572d83d5e1cb71452ab189b25d1bdbe7fa10f517",
+    "test": "aa59bd8235adf6e7d4a70e260681847550744cea126dc5bf4a9d35bf6282d441"
+  }
+}

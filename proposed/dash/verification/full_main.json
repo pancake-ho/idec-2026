@@ -1,0 +1,11 @@
+{
+  "status": "PASS_FULL_COMMAND_AND_COMPLETED_RESUME_ON_PRIVATE_SYNTHETIC_COPY",
+  "note": "Production package hashes/config were not changed. Fixture copy deliberately used synthetic data hashes and short budgets; no real DASH performance claimed.",
+  "first_exit_code": 0,
+  "resume_exit_code": 0,
+  "completed_tasks": 9,
+  "state": "COMPLETED_V28A_DASH_DRL_FUNCTIONAL_APPLICATION",
+  "review_archive_exists": true,
+  "graphs": 3,
+  "original_inputs_unchanged": true
+}

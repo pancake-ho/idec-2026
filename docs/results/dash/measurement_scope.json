@@ -1,0 +1,10 @@
+{
+  "main_comparison_complete": false,
+  "stage": "post_synthesis_mapped_setup_estimate",
+  "power": "vectorless estimated, common clock, setup passed",
+  "energy": "Vectorless power multiplied by input-start-to-result window; not VCD-measured energy",
+  "routed": false,
+  "hold_repaired": false,
+  "gate_simulation": "PENDING_VIVADO_2024_1",
+  "extra_reset_gap_cycles_in_energy": false
+}

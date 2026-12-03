@@ -1,0 +1,5 @@
+source_id,split,path
+train_content_01,train,/absolute/path/to/licensed_train_content_01.mp4
+train_content_02,train,/absolute/path/to/licensed_train_content_02.mp4
+validation_content_01,validation,/absolute/path/to/licensed_validation_content_01.mp4
+test_content_01,test,/absolute/path/to/licensed_test_content_01.mp4

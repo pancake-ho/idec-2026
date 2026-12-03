@@ -1,14 +1,24 @@
-# PULSE · 49-lane Winograd CNN Accelerator
+# PULSE · PPO-Guided Winograd CNN Accelerator
 
-경북대학교 IDEC 2026 창의 회로설계 챌린지 디지털 시스템 설계 부문 · **경희 야호**
+**경희 야호** · 경북대학교 IDEC 2026 창의 회로설계 챌린지 · 디지털 시스템 설계
 
-PULSE는 28×28 MNIST 숫자 분류를 위한 고정소수점 CNN 가속기입니다. 두 합성곱 계층과 FC가 하나의 **49-lane 시프트·덧셈 엔진**을 공유합니다. 대회 제공 Reference RTL 대비 **표준셀 면적 59.36% 절감**, **이미지당 처리 사이클 37.24% 단축**, **제공 이미지 1,000장 정확도 97.00% → 99.00%**를 달성했습니다.
+PULSE는 28×28 MNIST CNN의 Conv1·Conv2·FC를 **하나의 49-lane 시프트·덧셈 엔진**으로 실행합니다. 대회 제공 Reference 대비 **표준셀 면적 59.36% 절감**, **이미지당 496사이클 단축**, **제공 1,000장 정확도 97.00% → 99.00%**를 달성했습니다. 이 구조를 DASH 영상 패치의 4등급 화질 분류로 확장했습니다.
 
-[최신 SystemVerilog RTL](cnn_accelerator_rtl/rtl) · [실행 및 인터페이스](cnn_accelerator_rtl/README.md) · [검증 로그](cnn_accelerator_rtl/verification) · [합성 리포트](cnn_accelerator_rtl/original/synthesis)
+[MNIST RTL](proposed/mnist/rtl/) · [DASH PPO 코드](proposed/dash/drl/) · [검증 자료](docs/) · [최종 포스터](#최종-발표-포스터)
 
-## Reference 대비 결과
+## 저장소 구성
 
-| 지표 | 대회 Reference | 제출 RTL (V28A) | 변화 |
+| 경로 | 확인할 내용 |
+| --- | --- |
+| [baseline/mnist](baseline/mnist/) | 대회 제공 Reference RTL·테스트벤치와 공통 평가 입력 |
+| [baseline/dash](baseline/dash/) | 자유주제 초기 YAHO-DASH-B0 비교 설계, 학습 코드와 RTL |
+| [proposed/mnist](proposed/mnist/) | 최신 모듈화 RTL, 대회 제출 V28A, 테스트벤치와 정수 기준값 |
+| [proposed/dash](proposed/dash/) | PPO 설계 탐색, QAT·정수 모델, RTL 생성과 검증, 평가에 사용한 PPO-SHIFT RTL |
+| [docs](docs/) | 최종 포스터, RTL 파형, PPO 탐색 결과, 보조 합성 비교 |
+
+## MNIST · 대회 제출 결과
+
+| 지표 | 대회 Reference | 제출 RTL V28A | 변화 |
 | --- | ---: | ---: | ---: |
 | 정확도 · 대회 제공 1,000장 | 97.00% | **99.00%** | +2.00%p |
 | 표준셀 면적 | 24,394.47 µm² | **9,912.74 µm²** | −59.36% |
@@ -16,53 +26,52 @@ PULSE는 28×28 MNIST 숫자 분류를 위한 고정소수점 CNN 가속기입�
 | 이미지당 처리 사이클 | 1,332 | **836** | −37.24% |
 | Worst setup slack · 목표 주기 750 ps | −1,096.64 ps | **+4.96 ps** | 합성 후 setup 제약 충족 |
 
-합성 비교는 OpenROAD/ASAP7에서 목표 주기 750 ps와 입출력 지연 150 ps를 적용한 결과입니다. 836은 첫 픽셀 포착을 1로 포함한 수치이며, 첫 픽셀 포착부터 결과 출력까지의 상승 에지 간격은 835사이클입니다. 추가 MNIST 입력 8,920장에서는 93.08%를 기록했습니다. 근거는 최종 결과보고서 §3.6, §4.1과 [면적 리포트](cnn_accelerator_rtl/original/synthesis/area.rpt), [타이밍·전력 리포트](cnn_accelerator_rtl/original/synthesis/timing_power.rpt)입니다.
+면적·타이밍은 최종 결과보고서 §3.6·§4.1의 OpenROAD/ASAP7 합성 결과입니다. 목표 주기는 750 ps, 입출력 지연은 150 ps입니다. 836은 첫 픽셀 포착을 포함한 사이클 수입니다. 추가 MNIST 입력 8,920장에서의 정확도는 93.08%입니다. [면적 리포트](proposed/mnist/original/synthesis/area.rpt) · [타이밍 리포트](proposed/mnist/original/synthesis/timing_power.rpt)
+
+![MNIST 입력 픽셀 784개에서 decision과 valid_out_6까지의 Vivado 파형](docs/assets/mnist-inference-waveform.png)
+
+제출 V28A의 ASAP7 게이트레벨 기능 검증에서 1,000장의 예측 및 처리 사이클을 확인했습니다. 최신 모듈화 RTL의 Verilator 회귀에서는 **예측 1,000건과 FC 점수 10,000개**가 정수 기준값과 일치했습니다. [추론 로그](proposed/mnist/verification/cnn_inference.log) · [엔진 비교 로그](proposed/mnist/verification/engine_equivalence.log)
 
 ## 아키텍처
 
-Reference는 Conv1·Conv2·FC에 독립 연산부를 두며, 특히 FC의 가중치 선택부터 48항 내적과 bias 가산까지 이어지는 경로가 주요 타이밍 병목이었습니다. PULSE는 연산부를 공유하고, 합성곱과 FC의 합산 경로를 파이프라인으로 나눴습니다.
+![최종 포스터의 PULSE 공유 연산 엔진 구조](docs/assets/pulse-architecture.png)
 
-```mermaid
-flowchart TD
-    input["28×28 픽셀 스트림"] --> window["7행 버퍼 · 6×6 윈도우"]
-    window --> scheduler["Conv1 · Conv2 · FC 요청 스케줄러"]
-    scheduler --> engine["49-lane 공유 파이프라인"]
-    engine -->|Conv| pool["채널 합산 · 양자화 · MaxPool/ReLU"]
-    pool -->|특징맵 재사용| scheduler
-    engine -->|FC| argmax["FC 점수 · 스트리밍 argmax"]
-    argmax --> output["클래스 ID · 출력 valid"]
-```
+- **PFDW** · 5×5 커널을 3×3, 3×2, 2×3, 2×2 블록으로 분해합니다. 채널 한 쌍의 2×2 출력 타일을 계산할 때 계수 곱 항은 100개에서 49개로 줄어듭니다.
+- **공유 엔진** · Conv1·Conv2·FC가 P0–P6 파이프라인을 공유합니다. Conv1 입력 대기 구간에 준비된 Conv2 타일을 발행하고, FC의 48항은 16→4→1 부분합으로 줄입니다.
+- **고정 계수** · Conv에는 PoT1, FC에는 두 항을 한 사이클에 처리하는 SP2를 적용합니다. Conv1 출력과 Conv2 입력은 3→2채널로 줄이고, 풀링 결과를 unsigned 8비트로 저장합니다. [스케줄러](proposed/mnist/rtl/core/engine_request_scheduler.sv) · [공유 엔진](proposed/mnist/rtl/engine/shared_shift_add_engine.sv)
 
-- **Pool-Fused Decomposable Winograd (PFDW)** · 5×5 커널을 3×3, 3×2, 2×3, 2×2 블록으로 분해합니다. 입력·출력 채널 한 쌍과 2×2 출력 타일을 기준으로, 계수 곱 항을 직접 합성곱의 100개에서 49개로 줄입니다. 복원된 출력 4개는 MaxPool/ReLU를 거쳐 특징값 하나로 저장됩니다.
-- **공유 엔진과 스트리밍 스케줄링** · Conv1·Conv2·FC가 P0–P6 파이프라인을 공유합니다. Conv1 입력 대기 중 필요한 Pool1 특징이 준비되면 Conv2 요청을 발행합니다. FC의 48항은 16→4→1 부분합으로 줄이고, 점수가 도착할 때마다 최댓값을 갱신합니다.
-- **혼합정밀도와 고정 계수** · 설계 단계에서 PPO로 채널·정밀도·계수 표현을 탐색했습니다. Conv1 출력과 Conv2 입력을 3→2채널로 줄이고, 풀링 결과를 unsigned 8비트로 저장합니다. 추론 RTL은 고정 계수를 최대 두 개의 부호 있는 2의 거듭제곱 항으로 구현합니다.
+## 강화학습 · 설계 단계의 PPO
 
-## 코드와 검증
+**MNIST 지정주제**에서는 4,096 에피소드 동안 비트폭·계수 표현·pruning·채널 마스크를 탐색했습니다. 정확도 조건을 만족하는 후보들에서 구현 비용의 대리 지표를 줄이도록 설계했습니다. [탐색 설정과 보상식](proposed/mnist/PPO.md)
 
-| 진입점 | 내용 |
-| --- | --- |
-| [Top wrapper](cnn_accelerator_rtl/rtl/cnn_accelerator_top.v) · [추론 코어](cnn_accelerator_rtl/rtl/cnn_inference_core.sv) | 8비트 픽셀 입력, 단계 제어, 4비트 클래스와 출력 valid |
-| [스케줄러](cnn_accelerator_rtl/rtl/core/engine_request_scheduler.sv) · [공유 엔진](cnn_accelerator_rtl/rtl/engine/shared_shift_add_engine.sv) | 계층별 요청·태그 처리, 입력 변환, 공통 lane, 출력 복원 및 FC reduction |
-| [추론 테스트벤치](cnn_accelerator_rtl/tb/tb_cnn_inference.sv) · [엔진 비교 테스트벤치](cnn_accelerator_rtl/tb/tb_shared_engine_equivalence.sv) | 분류·FC 점수·사이클 검증, 원본 대비 엔진의 응답 및 내부 lane 비교 |
-| [원본 제출 RTL](cnn_accelerator_rtl/original/rtl) · [V19 이전 실험](far_pfdw_v19/README_KO.md) | V28A 비교 기준과 별도의 FAR-PFDW 실험 이력 |
+![MNIST PPO 탐색에서 정확도 하한별로 관측된 누적 최소 proxy 비용](docs/assets/mnist-ppo-search.png)
 
-최신 코드는 V28A를 코어·스케줄러·공통 lane·변환 블록으로 나눈 SystemVerilog 버전입니다. Verilator 회귀에서 **이미지 예측 1,000/1,000건**, **FC 점수 10,000/10,000개**가 정수 기준값과 일치했고, 모든 이미지가 836사이클에 완료됐습니다. 엔진 단위에서는 원본과 응답 3,716개 및 P3 벡터 3,722개를 비교했습니다. [추론 로그](cnn_accelerator_rtl/verification/cnn_inference.log) · [엔진 비교 로그](cnn_accelerator_rtl/verification/engine_equivalence.log)
+**DASH 자유주제**에서는 Conv1·Conv2·FC의 비트폭과 pruning 조합 216개를 탐색 공간으로 두고, PPO와 무작위 탐색에 각각 96개의 제안 예산을 적용했습니다. 선택 설정으로 QAT를 수행해 정수 모델과 RTL을 생성했습니다. 추론에는 고정 계수의 CNN 가속기를 사용합니다. [Action space](proposed/dash/drl/space.py) · [보상](proposed/dash/drl/environment.py) · [PPO 학습](proposed/dash/drl/ppo.py)
 
-대회 제출 V28A의 ASAP7 게이트레벨 기능 시뮬레이션도 1,000장 예측과 836사이클을 확인했습니다. 위 ASIC 면적·타이밍은 제출 V28A 기준입니다. 최신 모듈화 RTL은 정수 기준값과의 기능 검증을 완료했으며, 재합성·STA·게이트레벨 검증은 후속 평가 항목입니다.
+## DASH · 영상 화질 분류 결과
 
-### 빠른 실행
+압축 영상의 28×28 휘도 패치에서 SSIM 기반 화질 등급 4개를 분류합니다. 최종 결과보고서 §4.2에서 패치 4,800개와 학습 seed 3개 평균의 정확도는 **Reference-DASH 68.03%**, **PPO 선택 68.33%**, **고정 경량화 설정 74.35%**였습니다. PPO 선택 회로는 최종 비교 회로 Reference-DASH의 899사이클에서 **830사이클**로 단축됐으며, 대표 입력 11개에서 RTL 및 게이트레벨 판정이 정수 기준값과 일치했습니다. [PPO-SHIFT RTL 및 검증 벡터](proposed/dash/rtl/ppo_shift/)
 
-Python 3.9+, Verilator 5.x(`--timing`), C++20 지원 컴파일러와 `make`가 필요합니다.
+전성호([pancake-ho](https://github.com/pancake-ho))의 공개 기여는 [DASH 입력·정합·라벨링](https://github.com/pancake-ho/idec-2026/tree/f371fd64841cecf32169fceb31b5e081d6bfbd48/adv_theme/src/dash_cnn/data), [V25-H 기반 DASH 초기 이식](https://github.com/pancake-ho/idec-2026/tree/f371fd64841cecf32169fceb31b5e081d6bfbd48/adv_theme/v25_dash), [영상 비교 데모](https://github.com/pancake-ho/idec-2026/tree/f371fd64841cecf32169fceb31b5e081d6bfbd48/adv_theme/dash_img/demo)에서 확인할 수 있습니다.
+
+## 빠른 검증
 
 ```bash
-cd cnn_accelerator_rtl
-python3 scripts/run_simulation.py rtl --images 10
-python3 scripts/run_simulation.py rtl
-python3 scripts/run_simulation.py engine
+# MNIST 1,000장과 공유 엔진 회귀 · Verilator 5.x
+python3 proposed/mnist/scripts/run_simulation.py rtl
+python3 proposed/mnist/scripts/run_simulation.py engine
+
+# DASH PPO 갱신·재개, 정수 모델 및 RTL 생성 · Python/PyTorch
+cd proposed/dash
+python -m unittest -v test_application
 ```
 
-## 응용 확장 · DASH 영상 화질 분류
+도구 버전과 전체 실험에 필요한 입력은 [MNIST 실행 안내](proposed/mnist/)와 [DASH 실행 안내](proposed/dash/)에 있습니다.
 
-같은 공유 엔진을 MPEG-DASH 영상의 28×28 휘도 패치 4등급 분류에 적용했습니다. 원본 영상은 오프라인 SSIM 라벨 생성에 사용하고, 추론에는 압축 영상에서 가져온 휘도 패치를 입력합니다. 최종 결과보고서 §4.2 기준, 패치 4,800개와 학습 seed 3개 평균에서 Reference-DASH 68.03%, PPO 선택 설정 68.33%, 고정 경량화 설정 74.35%를 기록했습니다. PPO 선택 회로는 899 → 830사이클로 단축됐으며, 대표 입력 11개에서 RTL 및 게이트레벨 판정이 정수 기준값과 일치했습니다.
+## 최종 발표 포스터
 
-전성호([pancake-ho](https://github.com/pancake-ho))의 공개 기여는 [DASH 입력·정합·라벨링 코드](https://github.com/pancake-ho/idec-2026/tree/f371fd64841cecf32169fceb31b5e081d6bfbd48/adv_theme/src/dash_cnn/data), [V25-H 기반 DASH 초기 이식](https://github.com/pancake-ho/idec-2026/tree/f371fd64841cecf32169fceb31b5e081d6bfbd48/adv_theme/v25_dash), [영상 비교 데모](https://github.com/pancake-ho/idec-2026/tree/f371fd64841cecf32169fceb31b5e081d6bfbd48/adv_theme/dash_img/demo)에서 확인할 수 있습니다.
+| 1쪽 · 아키텍처와 고정소수점 설계 | 2쪽 · PPO와 실험 결과 |
+| --- | --- |
+| [![최종 발표 포스터 1쪽](docs/assets/poster-1.jpg)](docs/assets/poster-1.jpg) | [![최종 발표 포스터 2쪽](docs/assets/poster-2.jpg)](docs/assets/poster-2.jpg) |
+
+포스터의 MNIST Reference 전력은 750 ps setup 제약을 위반한 상태의 합성 추정치입니다. [발표·검증 자료 안내](docs/)

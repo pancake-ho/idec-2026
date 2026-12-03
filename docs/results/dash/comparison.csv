@@ -1,0 +1,5 @@
+variant,cell_area_um2,mapped_fmax_MHz,power_W,common_period_ns,power_frequency_MHz,input_start_to_result_cycles,latency_ns_at_common_clock,active_window_energy_nJ_estimate,stage
+v28_ppo_shift,9706.0,1343.002595384942,0.0126,0.9224026411771776,1084.1252565406708,830,765.5941921770574,9.646486821430925,post_synthesis_mapped_no_extracted_interconnect
+v28_ppo_mul,10509.0,1192.537782194738,0.0126,0.9224026411771776,1084.1252565406708,830,765.5941921770574,9.646486821430925,post_synthesis_mapped_no_extracted_interconnect
+v28_fixed_shift,9868.0,1348.232691865263,0.0126,0.9224026411771776,1084.1252565406708,830,765.5941921770574,9.646486821430925,post_synthesis_mapped_no_extracted_interconnect
+v28_random_shift,9749.0,1439.1312346709074,0.0125,0.9224026411771776,1084.1252565406708,830,765.5941921770574,9.569927402213217,post_synthesis_mapped_no_extracted_interconnect

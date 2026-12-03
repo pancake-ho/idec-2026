@@ -1,0 +1,54 @@
+{
+  "status": "PASS_LOCAL_IMPLEMENTATION_VERIFICATION_REAL_DASH_FULL_RUN_PENDING",
+  "unit_tests": {
+    "count": 10,
+    "status": "PASS",
+    "log": "verification/unit_tests.log"
+  },
+  "actual_iverilog": {
+    "version": "11.0 stable",
+    "package_origin": "https://deb.debian.org/debian/pool/main/i/iverilog/iverilog_11.0-1.1+b1_amd64.deb",
+    "package_sha256": "14d9d14dc8256fd89667fb68c3bd93f1c57310b9c95b33fb0d4b7719c887ae2f",
+    "cohorts": 9,
+    "implementations": 18,
+    "engine_requests": 3456,
+    "top_cases": 198,
+    "additional_midpatch_reset_runs": 18,
+    "inputs": "8 saved actual TRAIN patches + 3 U8 boundaries",
+    "status": "PASS",
+    "reported_case_latency_cycles": 830,
+    "engine_latency_cycles": 6,
+    "fc_requests_per_patch": 4,
+    "note": "Functional cohorts, not a full-data QAT result or quality estimate."
+  },
+  "private_integration": {
+    "status": "PASS_SYNTHETIC_PRIVATE_INTEGRATION_NOT_REAL_DASH_RESULTS",
+    "tasks": 9,
+    "unique_candidates": 17,
+    "actual_RTL_implementations": 6,
+    "source_group_folds_disjoint": true,
+    "freeze_before_test": true,
+    "application_prediction_exact": true,
+    "completed_task_hash_reuse": true,
+    "review_archive_created": true,
+    "plots": 3,
+    "real_DASH_training_executed": false
+  },
+  "full_command_and_resume": {
+    "status": "PASS_FULL_COMMAND_AND_COMPLETED_RESUME_ON_PRIVATE_SYNTHETIC_COPY",
+    "note": "Production package hashes/config were not changed. Fixture copy deliberately used synthetic data hashes and short budgets; no real DASH performance claimed.",
+    "first_exit_code": 0,
+    "resume_exit_code": 0,
+    "completed_tasks": 9,
+    "state": "COMPLETED_V28A_DASH_DRL_FUNCTIONAL_APPLICATION",
+    "review_archive_exists": true,
+    "graphs": 3,
+    "original_inputs_unchanged": true
+  },
+  "full_DASH_DRL_and_QAT_executed": false,
+  "original_V28A_MNIST_bit_parity_executed": false,
+  "original_designated_DRL_policy_reproduced": false,
+  "ppa_measured": false,
+  "source_audit": "verification/source_audit.json",
+  "user_source": "final_v28a.zip"
+}

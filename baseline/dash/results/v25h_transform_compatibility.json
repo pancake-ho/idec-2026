@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "B_shape": [
+    49,
+    36
+  ],
+  "G_shape": [
+    49,
+    25
+  ],
+  "both_matrices_identical_to_uploaded_explorer": true,
+  "source_sha256": "be425ab616df7c1144f7b9d1f7752d0cba6968349a01c42baa935a8d4d8e7297"
+}

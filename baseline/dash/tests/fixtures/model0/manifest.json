@@ -1,0 +1,42 @@
+{
+  "model": "YAHO-DASH-B0 v2.0",
+  "baseline": {
+    "kernel": 5,
+    "padding": "valid",
+    "channels": [
+      4,
+      8
+    ],
+    "weight_bits": [
+      8,
+      8,
+      8
+    ],
+    "activation_bits": [
+      11,
+      11
+    ],
+    "rounding": "nearest_even",
+    "accumulator_bits": 32
+  },
+  "optimization_applied": {
+    "fixed_td_coefficients": false,
+    "pot1": false,
+    "sp2": false,
+    "coefficient_pruning": false,
+    "channel_pruning": false,
+    "a8_storage": false,
+    "lane_width_shaping": false,
+    "reduced_fc_score": false,
+    "codec_banks": false,
+    "lora": false,
+    "block_mask": false
+  },
+  "provenance": "SYNTHETIC_RANDOM_FIXTURE",
+  "s1": 6,
+  "s2": 11,
+  "configuration_writes": 1301,
+  "flatten": "CHW",
+  "weight_layout": "OIHW",
+  "weight_storage": "runtime-programmable spatial registers"
+}

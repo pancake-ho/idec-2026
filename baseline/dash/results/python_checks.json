@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "tile_cases": 1000,
+  "network_cases": 8,
+  "rounding_values": 262176,
+  "bottom_right_block_live": true,
+  "changing_weights_changes_logits": true,
+  "all_v25h_flags_disabled": true,
+  "label_identity_boundaries": true,
+  "export_roundtrip": true,
+  "counts": {
+    "weights": 1284,
+    "biases": 15,
+    "conv_requests": 1088,
+    "fc_requests": 9,
+    "total_requests": 1097,
+    "direct_valid_products": 109184,
+    "pfdw_valid_products": 53696,
+    "candidate_3_6_conv_requests": 720,
+    "candidate_3_6_sp2_fc_requests": 12,
+    "baseline_pool_bytes": 968,
+    "candidate_3_6_a8_pool_bytes": 528
+  },
+  "real_video_accuracy": "NOT_MEASURED",
+  "ppa": "NOT_MEASURED"
+}
